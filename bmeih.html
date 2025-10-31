@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Blair Mann Enterprise Inc Home - Real estate intelligence dashboard with analytics, KPI tracking, and asset management">
+  <meta name="theme-color" content="#0e1114">
+  <meta property="og:title" content="BMEIH Dashboard">
+  <meta property="og:description" content="Enterprise real estate intelligence platform">
+  <meta property="og:image" content="./assets/images/preview.png">
+  <meta property="og:type" content="website">
+  <title>BMEIH Dashboard</title>
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <style>*,::before,::after{box-sizing:border-box;margin:0;padding:0}:root{--primary:#2b3139;--accent:#5f6b7a;--bg:#0e1114;--card-glass:rgba(45,50,55,0.65);--text-primary:#e5e7eb;--text-secondary:#9ca3af;--shadow:rgba(0,0,0,0.5);--focus-ring:#60a5fa;--cols:12}@media(max-width:768px){:root{--cols:8}}@media(max-width:480px){:root{--cols:4}}html{font-size:16px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.6;min-height:100vh}body.theme-light{--bg:#f9fafb;--primary:#e5e7eb;--card-glass:rgba(255,255,255,0.85);--text-primary:#1f2937;--text-secondary:#4b5563;--shadow:rgba(0,0,0,0.1)}.skip-link{position:absolute;top:-40px;left:0;background:var(--accent);color:#fff;padding:8px 16px;text-decoration:none;z-index:9999;font-weight:600;border-radius:0 0 4px 0}.skip-link:focus{top:0;outline:3px solid var(--focus-ring);outline-offset:2px}header{position:sticky;top:0;z-index:100;background:var(--primary);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1);padding:0.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}header .logo{font-size:1.25rem;font-weight:600;letter-spacing:0.05em;color:var(--text-primary)}.menu-toggle{background:transparent;border:1px solid var(--accent);color:var(--text-primary);padding:0.5rem 0.75rem;border-radius:4px;cursor:pointer;font-size:0.875rem;transition:background 0.2s}.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--accent);outline:2px solid var(--focus-ring);outline-offset:2px}.header-actions{display:flex;gap:0.75rem}.btn{background:var(--accent);color:var(--text-primary);border:none;padding:0.5rem 1rem;border-radius:4px;cursor:pointer;font-size:0.875rem;font-weight:500;transition:opacity 0.2s}.btn:hover,.btn:focus-visible{opacity:0.85;outline:2px solid var(--focus-ring);outline-offset:2px}.btn-icon{padding:0.5rem;display:flex;align-items:center;justify-content:center}.sidenav{position:fixed;top:60px;left:-280px;width:260px;height:calc(100vh - 60px);background:var(--card-glass);backdrop-filter:blur(12px);border-right:1px solid rgba(255,255,255,0.1);padding:1.5rem 1rem;transition:left 0.3s;z-index:99;overflow-y:auto}.sidenav.open{left:0}.sidenav nav ul{list-style:none}.sidenav nav a{display:block;color:var(--text-primary);text-decoration:none;padding:0.75rem 1rem;border-radius:4px;margin-bottom:0.25rem;transition:background 0.2s}.sidenav nav a:hover,.sidenav nav a:focus-visible{background:rgba(255,255,255,0.1);outline:2px solid var(--focus-ring);outline-offset:-2px}main{padding:2rem 1.5rem;max-width:1400px;margin:0 auto}@media(max-width:768px){main{padding:1rem}}.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:1.5rem;margin-bottom:2rem}.card{background:var(--card-glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:1.5rem;box-shadow:0 4px 6px var(--shadow);grid-column:span 3}@media(max-width:768px){.card{grid-column:span 4}}@media(max-width:480px){.card{grid-column:span 4}}.card-full{grid-column:1/-1}.card h2{font-size:1.125rem;margin-bottom:1rem;color:var(--text-primary)}.card h3{font-size:0.875rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-secondary);margin-bottom:0.5rem}.kpi-value{font-size:2rem;font-weight:700;color:var(--text-primary);line-height:1}.kpi-change{font-size:0.875rem;margin-top:0.5rem;color:var(--text-secondary)}.kpi-change.positive{color:#10b981}.kpi-change.negative{color:#ef4444}.modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;padding:1rem}.modal.open{display:flex}.modal-content{background:var(--primary);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:2rem;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;position:relative}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}.modal-header h2{font-size:1.25rem}.modal-close{background:transparent;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;padding:0.25rem;line-height:1}.modal-close:hover,.modal-close:focus-visible{opacity:0.7;outline:2px solid var(--focus-ring);outline-offset:2px}.form-group{margin-bottom:1.5rem}.form-group label{display:block;margin-bottom:0.5rem;font-size:0.875rem;color:var(--text-secondary)}.form-group input[type="text"],.form-group input[type="color"]{width:100%;padding:0.5rem;border:1px solid var(--accent);background:var(--bg);color:var(--text-primary);border-radius:4px;font-size:0.875rem}.form-group input:focus{outline:2px solid var(--focus-ring);outline-offset:2px}.theme-selector{display:flex;gap:1rem}.theme-btn{flex:1;padding:0.75rem;border:2px solid var(--accent);background:var(--bg);color:var(--text-primary);border-radius:4px;cursor:pointer;font-size:0.875rem;transition:all 0.2s}.theme-btn[aria-pressed="true"]{border-color:var(--focus-ring);background:var(--accent)}.theme-btn:hover,.theme-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}.modal-footer{display:flex;gap:1rem;margin-top:1.5rem;justify-content:flex-end}canvas{max-width:100%;height:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}button:disabled{opacity:0.5;cursor:not-allowed}</style>
+  <script id="nonce-gen">window.CSP_NONCE=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');document.currentScript.nonce=window.CSP_NONCE;</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <div class="logo">BMEIH</div>
+    <div class="header-actions">
+      <button class="btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidenav" aria-label="Toggle navigation menu">
+        <span>☰ Menu</span>
+      </button>
+      <button class="btn" id="settingsBtn" aria-label="Open settings">⚙ Settings</button>
+    </div>
+  </header>
+
+  <aside class="sidenav" id="sidenav" role="navigation" aria-label="Main navigation">
+    <nav>
+      <ul>
+        <li><a href="#home" data-section="home">🏠 Home</a></li>
+        <li><a href="#analytics" data-section="analytics">📊 Analytics</a></li>
+        <li><a href="#assets" data-section="assets">🏢 Assets</a></li>
+        <li><a href="#settings" data-section="settings">⚙ Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="main-content" tabindex="-1">
+    <section id="home" aria-labelledby="home-heading">
+      <h1 id="home-heading" class="sr-only">Dashboard Home</h1>
+
+      <div aria-live="polite" aria-atomic="true" class="sr-only" id="kpiAnnounce"></div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Total Revenue</h3>
+          <div class="kpi-value" id="kpiRevenue">$0</div>
+          <div class="kpi-change positive" id="kpiRevenueChange">+0%</div>
+        </div>
+        <div class="card">
+          <h3>Active Assets</h3>
+          <div class="kpi-value" id="kpiAssets">0</div>
+          <div class="kpi-change positive" id="kpiAssetsChange">+0%</div>
+        </div>
+        <div class="card">
+          <h3>Occupancy Rate</h3>
+          <div class="kpi-value" id="kpiOccupancy">0%</div>
+          <div class="kpi-change negative" id="kpiOccupancyChange">-0%</div>
+        </div>
+        <div class="card">
+          <h3>Avg ROI</h3>
+          <div class="kpi-value" id="kpiROI">0%</div>
+          <div class="kpi-change positive" id="kpiROIChange">+0%</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card card-full">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <h2>Performance Analytics</h2>
+            <div style="display:flex;gap:0.5rem;">
+              <button class="btn" id="autoScanBtn">Auto-Scan</button>
+              <button class="btn" id="exportBtn" aria-label="Export data to CSV">Export CSV</button>
+            </div>
+          </div>
+          <div style="position:relative;">
+            <canvas id="analyticsChart" width="800" height="300" aria-describedby="chartDesc"></canvas>
+            <div id="chartDesc" class="sr-only">Line chart showing performance metrics over the last 12 months</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analytics" aria-labelledby="analytics-heading" style="display:none;">
+      <h1 id="analytics-heading">Analytics</h1>
+      <div class="card">
+        <p>Detailed analytics features coming soon.</p>
+      </div>
+    </section>
+
+    <section id="assets" aria-labelledby="assets-heading" style="display:none;">
+      <h1 id="assets-heading">Assets</h1>
+      <div class="card">
+        <p>Asset management features coming soon.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Settings</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close settings">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label for="accentInput">Accent Color</label>
+        <input type="color" id="accentInput" value="#5f6b7a">
+      </div>
+
+      <div class="form-group">
+        <label>Theme</label>
+        <div class="theme-selector" role="group" aria-label="Theme selection">
+          <button class="theme-btn" id="themeDark" data-theme="dark" aria-pressed="true">Dark</button>
+          <button class="theme-btn" id="themeLight" data-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" id="resetBtn">Reset to Defaults</button>
+        <button class="btn" id="saveSettingsBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer>
+(function(){
+'use strict';
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+
+// Utilities
+function debounce(fn,ms){let t;return function(...args){clearTimeout(t);t=setTimeout(()=>fn.apply(this,args),ms);}}
+function seededRandom(seed){let s=seed;return function(){s=(s*9301+49297)%233280;return s/233280;};}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+function isValidHex(c){return /^#[0-9A-F]{6}$/i.test(c);}
+
+// Storage
+const store={
+  get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+
+// State
+let state={
+  theme:store.get('theme','dark'),
+  accent:store.get('accent','#5f6b7a'),
+  kpis:{revenue:2847532,assets:47,occupancy:92.4,roi:18.7},
+  chartData:[]
+};
+
+// Validate and sanitize accent
+if(!isValidHex(state.accent))state.accent='#5f6b7a';
+
+// Focus trap
+const focusTrap={
+  active:null,
+  focusable:'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
+  start(el,returnFocus){
+    this.active={el,returnFocus};
+    const f=Array.from(el.querySelectorAll(this.focusable));
+    if(f.length){
+      f[0].focus();
+      el.addEventListener('keydown',this.handleTab);
+    }
+  },
+  stop(){
+    if(!this.active)return;
+    this.active.el.removeEventListener('keydown',this.handleTab);
+    if(this.active.returnFocus)this.active.returnFocus.focus();
+    this.active=null;
+  },
+  handleTab(e){
+    if(e.key!=='Tab')return;
+    const trap=focusTrap.active.el;
+    const f=Array.from(trap.querySelectorAll(focusTrap.focusable));
+    const first=f[0],last=f[f.length-1];
+    if(!first||!last)return;
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+};
+
+// Theme
+function applyTheme(){
+  document.body.className=state.theme==='light'?'theme-light':'';
+  document.documentElement.style.setProperty('--accent',state.accent);
+  document.documentElement.style.setProperty('--focus-ring',state.accent);
+  store.set('theme',state.theme);
+  store.set('accent',state.accent);
+}
+applyTheme();
+
+// KPI
+function updateKPIs(){
+  const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0});
+  $('#kpiRevenue').textContent=fmt.format(state.kpis.revenue);
+  $('#kpiAssets').textContent=state.kpis.assets;
+  $('#kpiOccupancy').textContent=state.kpis.occupancy.toFixed(1)+'%';
+  $('#kpiROI').textContent=state.kpis.roi.toFixed(1)+'%';
+  $('#kpiRevenueChange').textContent='+12.3%';
+  $('#kpiAssetsChange').textContent='+3';
+  $('#kpiOccupancyChange').textContent='-2.1%';
+  $('#kpiROIChange').textContent='+4.2%';
+  const announce=$('#kpiAnnounce');
+  if(announce)announce.textContent=`KPIs updated: Revenue ${fmt.format(state.kpis.revenue)}, ${state.kpis.assets} active assets, ${state.kpis.occupancy.toFixed(1)}% occupancy.`;
+}
+
+// Chart
+function generateChartData(){
+  const rng=seededRandom(42);
+  const data=[];
+  let base=2400000;
+  for(let i=0;i<12;i++){
+    base+=rng()*200000-80000;
+    data.push(Math.max(2000000,base));
+  }
+  return data;
+}
+state.chartData=generateChartData();
+
+function drawChart(){
+  const canvas=$('#analyticsChart');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width;
+  const h=canvas.height;
+  const pad=40;
+  const data=state.chartData;
+  ctx.clearRect(0,0,w,h);
+  const isDark=state.theme==='dark';
+  ctx.fillStyle=isDark?'#e5e7eb':'#1f2937';
+  ctx.strokeStyle=state.accent;
+  ctx.lineWidth=2;
+  ctx.font='12px Inter,sans-serif';
+  const max=Math.max(...data);
+  const min=Math.min(...data);
+  const range=max-min||1;
+  const step=w/(data.length-1);
+  ctx.beginPath();
+  data.forEach((v,i)=>{
+    const x=pad+i*step;
+    const y=h-pad-(v-min)/range*(h-2*pad);
+    if(i===0)ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  data.forEach((v,i)=>{
+    const x=pad+i*step;
+    const y=h-pad-(v-min)/range*(h-2*pad);
+    ctx.beginPath();
+    ctx.arc(x,y,4,0,2*Math.PI);
+    ctx.fillStyle=state.accent;
+    ctx.fill();
+  });
+  ctx.fillStyle=isDark?'#9ca3af':'#6b7280';
+  ctx.textAlign='center';
+  ['J','F','M','A','M','J','J','A','S','O','N','D'].forEach((m,i)=>{
+    ctx.fillText(m,pad+i*step,h-10);
+  });
+  const desc=$('#chartDesc');
+  if(desc)desc.textContent=`Line chart showing monthly revenue from $${(min/1e6).toFixed(1)}M to $${(max/1e6).toFixed(1)}M over 12 months.`;
+}
+
+// Auto-scan
+function autoScan(){
+  const btn=$('#autoScanBtn');
+  if(!btn)return;
+  btn.disabled=true;
+  btn.textContent='Scanning...';
+  setTimeout(()=>{
+    state.kpis.revenue+=Math.floor(Math.random()*100000)-50000;
+    state.kpis.assets+=Math.floor(Math.random()*3)-1;
+    state.kpis.occupancy=clamp(state.kpis.occupancy+(Math.random()*4-2),80,100);
+    state.kpis.roi=clamp(state.kpis.roi+(Math.random()*2-1),10,25);
+    state.kpis.revenue=Math.max(0,state.kpis.revenue);
+    state.kpis.assets=Math.max(0,state.kpis.assets);
+    updateKPIs();
+    state.chartData=generateChartData();
+    drawChart();
+    btn.disabled=false;
+    btn.textContent='Auto-Scan';
+  },1200);
+}
+
+// CSV Export
+function exportCSV(){
+  const csv=['Month,Revenue','Jan,'+state.chartData[0],'Feb,'+state.chartData[1],'Mar,'+state.chartData[2],'Apr,'+state.chartData[3],'May,'+state.chartData[4],'Jun,'+state.chartData[5],'Jul,'+state.chartData[6],'Aug,'+state.chartData[7],'Sep,'+state.chartData[8],'Oct,'+state.chartData[9],'Nov,'+state.chartData[10],'Dec,'+state.chartData[11]].join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='bmeih-analytics-'+(new Date().toISOString().split('T')[0])+'.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Navigation
+const sections=['home','analytics','assets'];
+function navigate(hash){
+  const id=hash.replace('#','');
+  if(id==='settings'){
+    openSettings();
+    return;
+  }
+  sections.forEach(s=>{
+    const el=$('#'+s);
+    if(el){
+      el.style.display=s===id?'block':'none';
+      if(s===id){
+        const heading=el.querySelector('h1');
+        if(heading)heading.focus();
+      }
+    }
+  });
+  const nav=$('#sidenav');
+  if(nav&&nav.classList.contains('open'))toggleNav();
+}
+
+// Sidenav
+function toggleNav(){
+  const nav=$('#sidenav');
+  const btn=$('#menuToggle');
+  if(!nav||!btn)return;
+  const isOpen=nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded',isOpen);
+}
+
+// Settings Modal
+function openSettings(){
+  const modal=$('#settingsModal');
+  const opener=$('#settingsBtn')||document.activeElement;
+  if(!modal)return;
+  modal.classList.add('open');
+  $('#accentInput').value=state.accent;
+  $$('.theme-btn').forEach(b=>{
+    b.setAttribute('aria-pressed',b.dataset.theme===state.theme);
+  });
+  focusTrap.start(modal,opener);
+}
+function closeSettings(){
+  const modal=$('#settingsModal');
+  if(!modal)return;
+  modal.classList.remove('open');
+  focusTrap.stop();
+}
+function saveSettings(){
+  const accent=$('#accentInput').value;
+  if(isValidHex(accent))state.accent=accent;
+  applyTheme();
+  drawChart();
+  closeSettings();
+}
+function resetSettings(){
+  state.accent='#5f6b7a';
+  state.theme='dark';
+  applyTheme();
+  $('#accentInput').value=state.accent;
+  $$('.theme-btn').forEach(b=>{
+    b.setAttribute('aria-pressed',b.dataset.theme===state.theme);
+  });
+  drawChart();
+}
+
+// Event Listeners
+$('#menuToggle')?.addEventListener('click',toggleNav);
+$('#settingsBtn')?.addEventListener('click',openSettings);
+$('#modalClose')?.addEventListener('click',closeSettings);
+$('#saveSettingsBtn')?.addEventListener('click',saveSettings);
+$('#resetBtn')?.addEventListener('click',resetSettings);
+$('#autoScanBtn')?.addEventListener('click',autoScan);
+$('#exportBtn')?.addEventListener('click',exportCSV);
+$$('.theme-btn').forEach(b=>b.addEventListener('click',()=>{
+  state.theme=b.dataset.theme;
+  applyTheme();
+  $$('.theme-btn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.theme===state.theme));
+  drawChart();
+}));
+$$('. sidenav a').forEach(a=>a.addEventListener('click',e=>{
+  const section=e.currentTarget.dataset.section;
+  if(section)navigate('#'+section);
+}));
+
+// Hash navigation
+window.addEventListener('hashchange',()=>navigate(location.hash||'#home'),{passive:true});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    const modal=$('#settingsModal');
+    if(modal&&modal.classList.contains('open'))closeSettings();
+    const nav=$('#sidenav');
+    if(nav&&nav.classList.contains('open'))toggleNav();
+  }
+});
+
+// Resize handler
+const handleResize=debounce(()=>{
+  const canvas=$('#analyticsChart');
+  if(canvas){
+    const parent=canvas.parentElement;
+    const w=Math.min(800,parent.clientWidth-32);
+    canvas.width=w;
+    canvas.height=Math.floor(w*0.375);
+    drawChart();
+  }
+},120);
+window.addEventListener('resize',handleResize,{passive:true});
+
+// Service Worker
+if('serviceWorker'in navigator&&navigator.onLine){
+  window.addEventListener('load',()=>{
+    if('requestIdleCallback'in window){
+      requestIdleCallback(()=>{
+        navigator.serviceWorker.register('./assets/js/sw.js').catch(()=>{});
+      });
+    }else{
+      setTimeout(()=>{
+        navigator.serviceWorker.register('./assets/js/sw.js').catch(()=>{});
+      },2000);
+    }
+  },{passive:true,once:true});
+}
+
+// Init
+updateKPIs();
+drawChart();
+navigate(location.hash||'#home');
+})();
+  </script>
+</body>
+</html>
